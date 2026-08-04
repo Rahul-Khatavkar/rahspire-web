@@ -17,42 +17,7 @@ export function HeroPreviewCard() {
   return (
     <div aria-hidden="true" className="relative mx-auto w-full max-w-md lg:max-w-lg lg:mx-0">
       
-      {/* Outer Orbit */}
-<div
-  className="
-    pointer-events-none
-    absolute
-    -z-10
-    top-1/2
-    -translate-y-1/2
-    rounded-full
-    border
-    border-accent/12
-
-    h-[220px] w-[220px] -right-20
-    sm:h-[280px] sm:w-[280px] sm:-right-16
-    lg:h-[380px] lg:w-[380px] lg:-right-12
-  "
-/>
-
-{/* Inner Orbit */}
-<div
-  className="
-    pointer-events-none
-    absolute
-    -z-10
-    top-1/2
-    -translate-y-1/2
-    rounded-full
-    border
-    border-accent/20
-
-    h-[160px] w-[160px] -right-6
-    sm:h-[220px] sm:w-[220px] sm:-right-4
-    lg:h-[280px] lg:w-[280px] lg:-right-4
-  "
-/>
-
+    
       <div
         className={
           "pointer-events-none absolute -inset-6 -z-10 rounded-lg bg-accent/20 blur-3xl"
