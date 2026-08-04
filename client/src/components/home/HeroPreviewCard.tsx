@@ -22,15 +22,16 @@ export function HeroPreviewCard() {
   className="
     pointer-events-none
     absolute
-    -right-12
-    top-1/2
     -z-10
-    h-[380px]
-    w-[380px]
+    top-1/2
     -translate-y-1/2
     rounded-full
     border
     border-accent/12
+
+    h-[220px] w-[220px] -right-20
+    sm:h-[280px] sm:w-[280px] sm:-right-16
+    lg:h-[380px] lg:w-[380px] lg:-right-12
   "
 />
 
@@ -39,15 +40,16 @@ export function HeroPreviewCard() {
   className="
     pointer-events-none
     absolute
-    -right-4
-    top-1/2
     -z-10
-    h-[280px]
-    w-[280px]
+    top-1/2
     -translate-y-1/2
     rounded-full
     border
     border-accent/20
+
+    h-[160px] w-[160px] -right-6
+    sm:h-[220px] sm:w-[220px] sm:-right-4
+    lg:h-[280px] lg:w-[280px] lg:-right-4
   "
 />
 
