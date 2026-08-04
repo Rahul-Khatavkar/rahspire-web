@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Global, product-wide styles only.
+  Per the architecture spec, tool-specific styling does not belong here —
+  it belongs in the shared Pattern/Primitive components each tool composes.
+*/
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-base text-content-primary;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-base;
+  }
+}
+
+@layer utilities {
+  /* Used only by the navbar's center navigation row: on narrower
+     desktop widths it scrolls horizontally rather than wrapping to a
+     second row, and this hides the scrollbar so it still reads as a
+     single clean row rather than an obviously scrollable list. */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
