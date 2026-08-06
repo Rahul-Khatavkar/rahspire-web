@@ -18,6 +18,10 @@ export const ROUTES = {
   thumbnailTitleGenerator: "/thumbnail-title-generator",
   youtubeDescriptionGenerator: "/youtube-description-generator",
   notFound: "*",
+  about: "/about",
+  contact: "/contact",
+  privacy: "/privacy",
+  terms: "/terms",
 } as const;
 
 export type AppRoutePath = (typeof ROUTES)[keyof typeof ROUTES];

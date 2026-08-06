@@ -58,7 +58,14 @@ export function FooterSection() {
               <FaInstagram className="cursor-pointer transition hover:text-pink-500" />
               <FaXTwitter className="cursor-pointer transition hover:text-white" />
               <FaLinkedin className="cursor-pointer transition hover:text-sky-500" />
-              <FaGithub className="cursor-pointer transition hover:text-content-primary" />
+              <a
+  href="https://github.com/Rahul-Khatavkar/rahspire"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="GitHub Repository"
+>
+  <FaGithub className="cursor-pointer transition hover:text-content-primary" />
+</a>
             </div>
           </div>
 

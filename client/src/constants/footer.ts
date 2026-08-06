@@ -1,3 +1,4 @@
+import { ROUTES } from "./routes";
 /**
  * Data for the homepage's Footer section. The "Tools" column
  * deliberately has no entry here — it reads directly from the
@@ -28,8 +29,8 @@ export const FOOTER_RESOURCE_LINKS: readonly FooterLink[] = [
 ];
 
 export const FOOTER_COMPANY_LINKS: readonly FooterLink[] = [
-  { label: "About Us", href: "#" },
-  { label: "Contact", href: "#" },
-  { label: "Privacy Policy", href: "#" },
-  { label: "Terms of Use", href: "#" },
+  { label: "About Us", href: ROUTES.about },
+  { label: "Contact", href: ROUTES.contact },
+  { label: "Privacy Policy", href: ROUTES.privacy },
+  { label: "Terms of Use", href: ROUTES.terms },
 ];

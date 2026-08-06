@@ -5,3 +5,7 @@ export * from "./tools/HookGeneratorPage";
 export * from "./tools/YouTubeTitleGeneratorPage";
 export * from "./tools/ThumbnailTitleGeneratorPage";
 export * from "./tools/YouTubeDescriptionGeneratorPage";
+export { AboutPage } from "./AboutPage";
+export { PrivacyPolicyPage } from "./PrivacyPolicyPage";
+export { TermsPage } from "./TermsPage";
+export { ContactPage } from "./ContactPage";

@@ -4,6 +4,10 @@ import { ConstrainedLayout } from "@app/layouts/ConstrainedLayout";
 import { ROUTES } from "@constants/routes";
 import {
   HomePage,
+  AboutPage,
+  PrivacyPolicyPage,
+  TermsPage,
+  ContactPage,
   NotFoundPage,
   CaptionGeneratorPage,
   HookGeneratorPage,
@@ -40,6 +44,10 @@ export const router = createBrowserRouter([
     element: <RootLayout />,
     children: [
       { index: true, element: <HomePage /> },
+      { path: ROUTES.about.slice(1), element: <AboutPage /> },
+      { path: ROUTES.privacy.slice(1), element: <PrivacyPolicyPage /> },
+      { path: ROUTES.terms.slice(1), element: <TermsPage /> },
+      { path: ROUTES.contact.slice(1), element: <ContactPage /> },
       {
         element: <ConstrainedLayout />,
         children: [
