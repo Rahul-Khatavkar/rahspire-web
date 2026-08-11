@@ -9,6 +9,7 @@ import {
   SelectField,
 } from "@components/generator";
 import { useGeneratorForm } from "@hooks/useGeneratorForm";
+import { generateContent } from "@services/ai/aiService";
 import { getToolById } from "@constants/tools";
 import {
   HOOK_FORM_INITIAL_VALUES,
@@ -16,7 +17,6 @@ import {
   STYLE_OPTIONS,
   COUNT_OPTIONS,
   validateHookForm,
-  simulateGenerateHooks,
   type HookFormValues,
 } from "@constants/generators/hookGenerator.config";
 
@@ -36,6 +36,30 @@ import {
 const tool = getToolById("hook-generator")!;
 
 export function HookGeneratorPage() {
+    const generateHooks = useCallback(
+    async (values: HookFormValues) => {
+      const result = await generateContent({
+        toolId: "hook-generator",
+        input: values.topic,
+        options: {
+          platform: values.platform,
+          style: values.style,
+          audience: values.audience,
+          keywords: values.keywords,
+          count: values.count,
+          outputCount: values.count,
+        },
+      });
+
+      if (result.status === "error") {
+        throw new Error(result.message);
+      }
+
+      return result.outputs;
+    },
+    [],
+  );
+
   const {
     values,
     errors,
@@ -49,7 +73,7 @@ export function HookGeneratorPage() {
   } = useGeneratorForm<HookFormValues>({
     initialValues: HOOK_FORM_INITIAL_VALUES,
     validate: validateHookForm,
-    simulateGenerate: simulateGenerateHooks,
+    simulateGenerate: generateHooks,
   });
 
   const handleSubmit = useCallback(() => {
