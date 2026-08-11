@@ -9,6 +9,7 @@ import {
   SelectField,
 } from "@components/generator";
 import { useGeneratorForm } from "@hooks/useGeneratorForm";
+import { generateContent } from "@services/ai/aiService";
 import { getToolById } from "@constants/tools";
 import {
   CAPTION_FORM_INITIAL_VALUES,
@@ -16,7 +17,6 @@ import {
   TONE_OPTIONS,
   LENGTH_OPTIONS,
   validateCaptionForm,
-  simulateGenerateCaptions,
   type CaptionFormValues,
 } from "@constants/generators/captionGenerator.config";
 
@@ -49,6 +49,31 @@ import {
 const tool = getToolById("caption-generator")!;
 
 export function CaptionGeneratorPage() {
+  const generateCaptions = useCallback(
+    async (values: CaptionFormValues) => {
+      const result = await generateContent({
+        toolId: "caption-generator",
+        input: values.topic,
+        options: {
+          platform: values.platform,
+          tone: values.tone,
+          audience: values.audience,
+          keywords: values.keywords,
+          length: values.length,
+          cta: values.cta,
+          outputCount: "2",
+        },
+      });
+
+      if (result.status === "error") {
+        throw new Error(result.message);
+      }
+
+      return result.outputs;
+    },
+    [],
+  );
+
   const {
     values,
     errors,
@@ -59,10 +84,10 @@ export function CaptionGeneratorPage() {
     setField,
     generate,
     clearOutput,
-  } = useGeneratorForm<CaptionFormValues>({
+  } = useGeneratorForm({
     initialValues: CAPTION_FORM_INITIAL_VALUES,
     validate: validateCaptionForm,
-    simulateGenerate: simulateGenerateCaptions,
+    simulateGenerate: generateCaptions,
   });
 
   // Stable callbacks passed down to memo-friendly leaf components
