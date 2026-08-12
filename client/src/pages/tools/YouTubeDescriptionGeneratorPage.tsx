@@ -9,6 +9,7 @@ import {
   SelectField,
 } from "@components/generator";
 import { useGeneratorForm } from "@hooks/useGeneratorForm";
+import { generateContent } from "@services/ai/aiService";
 import { getToolById } from "@constants/tools";
 import {
   YOUTUBE_DESCRIPTION_FORM_INITIAL_VALUES,
@@ -16,7 +17,6 @@ import {
   TONE_OPTIONS,
   INCLUDE_CTA_OPTIONS,
   validateYoutubeDescriptionForm,
-  simulateGenerateYoutubeDescription,
   type YoutubeDescriptionFormValues,
 } from "@constants/generators/youtubeDescriptionGenerator.config";
 
@@ -37,6 +37,30 @@ import {
 const tool = getToolById("youtube-description-generator")!;
 
 export function YouTubeDescriptionGeneratorPage() {
+  const generateYoutubeDescription = useCallback(
+  async (values: YoutubeDescriptionFormValues) => {
+    const result = await generateContent({
+      toolId: "youtube-description-generator",
+      input: values.topic,
+      options: {
+        category: values.category,
+        tone: values.tone,
+        audience: values.audience,
+        keywords: values.keywords,
+        includeCta: values.includeCta,
+        outputCount: "1",
+      },
+    });
+
+    if (result.status === "error") {
+      throw new Error(result.message);
+    }
+
+    return result.outputs;
+  },
+  [],
+);
+
   const {
     values,
     errors,
@@ -50,7 +74,7 @@ export function YouTubeDescriptionGeneratorPage() {
   } = useGeneratorForm<YoutubeDescriptionFormValues>({
     initialValues: YOUTUBE_DESCRIPTION_FORM_INITIAL_VALUES,
     validate: validateYoutubeDescriptionForm,
-    simulateGenerate: simulateGenerateYoutubeDescription,
+    simulateGenerate:  generateYoutubeDescription,
   });
 
   const handleSubmit = useCallback(() => {

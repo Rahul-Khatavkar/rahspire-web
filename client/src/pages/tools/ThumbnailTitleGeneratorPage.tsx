@@ -9,6 +9,7 @@ import {
   SelectField,
 } from "@components/generator";
 import { useGeneratorForm } from "@hooks/useGeneratorForm";
+import { generateContent } from "@services/ai/aiService";
 import { getToolById } from "@constants/tools";
 import {
   THUMBNAIL_TITLE_FORM_INITIAL_VALUES,
@@ -16,7 +17,6 @@ import {
   CATEGORY_OPTIONS,
   COUNT_OPTIONS,
   validateThumbnailTitleForm,
-  simulateGenerateThumbnailTitles,
   type ThumbnailTitleFormValues,
 } from "@constants/generators/thumbnailTitleGenerator.config";
 
@@ -37,6 +37,29 @@ import {
 const tool = getToolById("thumbnail-title-generator")!;
 
 export function ThumbnailTitleGeneratorPage() {
+  const generateThumbnailTitles = useCallback(
+  async (values: ThumbnailTitleFormValues) => {
+    const result = await generateContent({
+      toolId: "thumbnail-title-generator",
+      input: values.topic,
+      options: {
+        style: values.style,
+        category: values.category,
+        audience: values.audience,
+        keywords: values.keywords,
+        outputCount: values.count,
+      },
+    });
+
+    if (result.status === "error") {
+      throw new Error(result.message);
+    }
+
+    return result.outputs;
+  },
+  [],
+);
+
   const {
     values,
     errors,
@@ -50,7 +73,7 @@ export function ThumbnailTitleGeneratorPage() {
   } = useGeneratorForm<ThumbnailTitleFormValues>({
     initialValues: THUMBNAIL_TITLE_FORM_INITIAL_VALUES,
     validate: validateThumbnailTitleForm,
-    simulateGenerate: simulateGenerateThumbnailTitles,
+    simulateGenerate:  generateThumbnailTitles,
   });
 
   const handleSubmit = useCallback(() => {

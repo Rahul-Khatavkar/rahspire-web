@@ -9,6 +9,7 @@ import {
   SelectField,
 } from "@components/generator";
 import { useGeneratorForm } from "@hooks/useGeneratorForm";
+import { generateContent } from "@services/ai/aiService";
 import { getToolById } from "@constants/tools";
 import {
   YOUTUBE_TITLE_FORM_INITIAL_VALUES,
@@ -16,7 +17,6 @@ import {
   TONE_OPTIONS,
   COUNT_OPTIONS,
   validateYoutubeTitleForm,
-  simulateGenerateYoutubeTitles,
   type YoutubeTitleFormValues,
 } from "@constants/generators/youtubeTitleGenerator.config";
 
@@ -37,6 +37,30 @@ import {
 const tool = getToolById("youtube-title-generator")!;
 
 export function YouTubeTitleGeneratorPage() {
+    const generateYoutubeTitles = useCallback(
+    async (values: YoutubeTitleFormValues) => {
+      const result = await generateContent({
+        toolId: "youtube-title-generator",
+        input: values.topic,
+        options: {
+          category: values.category,
+          tone: values.tone,
+          audience: values.audience,
+          keywords: values.keywords,
+          count: values.count,
+          outputCount: values.count,
+        },
+      });
+
+      if (result.status === "error") {
+        throw new Error(result.message);
+      }
+
+      return result.outputs;
+    },
+    [],
+  );
+
   const {
     values,
     errors,
@@ -50,7 +74,7 @@ export function YouTubeTitleGeneratorPage() {
   } = useGeneratorForm<YoutubeTitleFormValues>({
     initialValues: YOUTUBE_TITLE_FORM_INITIAL_VALUES,
     validate: validateYoutubeTitleForm,
-    simulateGenerate: simulateGenerateYoutubeTitles,
+    simulateGenerate: generateYoutubeTitles,
   });
 
   const handleSubmit = useCallback(() => {

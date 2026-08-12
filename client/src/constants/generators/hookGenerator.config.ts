@@ -62,8 +62,6 @@ export const COUNT_OPTIONS: readonly SelectOption[] = [
   { value: "1", label: "1 hooks" },
   { value: "2", label: "2 hooks" },
   { value: "3", label: "3 hooks" },
-  { value: "4", label: "4 hooks" },
-  { value: "5", label: "5 hooks" },
 ];
 
 // Selects always start on a real (non-placeholder) option, so only the
